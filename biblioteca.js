@@ -8,8 +8,8 @@ window.GUIA=[
  ['Colo',['Curto: até 25 mm entre 18 e 24 semanas, feto único, sem sintomas.','Três medidas, usar a menor. Bexiga vazia.']],
  ['Líquido amniótico',['Maior bolsão: normal de 2 a menos de 8 cm.','ILA: pouco com 5 cm ou menos; muito com 24 cm ou mais (alguns serviços usam 25).']],
  ['Cabeça',['Átrio ventricular: menos de 10 mm.','Cisterna magna: 2 a 10 mm.']]]},
-{id:'md_gi',g:'m',t:'Ginecologia',sub:'Endométrio, ovário, FIGO e O-RADS',f:'ACOG 734; SOP 2023; O-RADS US v2022; FIGO 2018',s:[
- ['Endométrio na pós-menopausa',['Com sangramento: até 4 mm torna câncer muito improvável.','Sem sangramento: não há corte para biópsia de rotina; individualize.']],
+{id:'md_gi',g:'m',t:'Ginecologia',sub:'Endométrio, ovário, FIGO e O-RADS',f:'ACOG 734 e atualização de 2026; SOP 2023; O-RADS US v2022; FIGO 2018',s:[
+ ['Endométrio na pós-menopausa',['Com sangramento: até 4 mm torna o câncer pouco provável. Desde 2026, a ACOG recomenda ultrassom e amostra para a maioria.','Sem sangramento: não há corte para biópsia de rotina; individualize.']],
  ['Ovário',['Volume: comprimento × largura × altura × 0,523.','Até 3 cm na mulher que menstrua: folículo.','Policístico no adulto: 20 folículos ou mais em um ovário; ou 10 mL ou mais; ou 10 folículos ou mais por corte.']],
  ['O-RADS ultrassom',['0 incompleto; 1 ovário normal.','2: menos de 1%.','3: de 1% a menos de 10%.','4: de 10% a menos de 50%.','5: 50% ou mais.']],
  ['Miomas, FIGO',['0 cavitário pediculado; 1 submucoso, menos de 50% intramural; 2 submucoso, 50% ou mais intramural.','3 intramural que toca o endométrio; 4 intramural.','5 subseroso, 50% ou mais intramural; 6 subseroso, menos de 50%; 7 subseroso pediculado; 8 outros.','Dois números, como 2-5: híbrido.']]]},
@@ -20,6 +20,18 @@ window.GUIA=[
 {id:'md_ge',g:'m',t:'Vesícula, apêndice e tireoide',sub:'Para o plantão',f:'Radiopaedia; ACR TI-RADS 2017',s:[
  ['Abdome',['Parede da vesícula em jejum: até 3 mm.','Colédoco: até cerca de 6 mm; aumenta com a idade e após colecistectomia.','Apêndice: até 6 mm e compressível.']],
  ['ACR TI-RADS: punção',['TR3: 2,5 cm ou mais. TR4: 1,5 cm ou mais. TR5: 1,0 cm ou mais.','Acompanhar a partir de 1,5, 1,0 e 0,5 cm, nessa ordem.']]]},
+{id:'md_escroto',g:'m',t:'Escroto',sub:'Testículo, epidídimo, Doppler e veias',f:'ESUR 2015 e 2020; StatPearls; Radiopaedia',s:[
+ ['Tamanhos',['Testículo adulto: cerca de 4 a 5 cm no maior eixo.','Volume: comprimento × largura × altura × 0,71.','Cabeça do epidídimo: até cerca de 10 a 12 mm.']],
+ ['Doppler do testículo',['IR normal no adulto: em torno de 0,5 a 0,7.','IR acima de 0,75, diástole ausente ou invertida: suspeite de torção parcial ou de inchaço grave.','O mais importante é a diferença entre os dois lados.']],
+ ['Tempo da torção (aproximado)',['Até 6 horas: cerca de 97% se salvam.','De 7 a 12 horas: cerca de 79%.','De 19 a 24 horas: cerca de 42%. Depois disso, menos de 20%.']],
+ ['Varicocele',['Veia de 3 mm ou mais.','Refluxo por mais de 2 segundos, em pé, durante o esforço.']],
+ ['Microlitíase',['5 ou mais pontos claros por campo.','Sem fator de risco: sem controle. Com fator de risco: ultrassom anual até os 55 anos.']]]},
+{id:'rt_escroto',g:'r',t:'Escroto agudo',sub:'Do primeiro toque na sonda à ligação',f:'Radiopaedia; RadioGraphics 2008; PMC8890983',s:[
+ ['Antes de encostar a sonda',['Pergunte a hora em que a dor começou, se foi súbita e se vai e volta.','Pergunte por trauma, febre, queixa urinária e cirurgia prévia.','Clínica forte de torção: a urologia já deve estar avisada.']],
+ ['Escala de cinza',['Os dois testículos no mesmo corte transversal.','Cada testículo nos dois eixos: tamanho, textura e contorno da albugínea.','Epidídimo: cabeça, corpo e cauda.','Líquido em volta, parede do escroto e gás.']],
+ ['Doppler',['Ajuste no lado sem dor: escala baixa, filtro baixo, ganho no limite do ruído.','Compare os dois lados na mesma caixa.','Doppler pulsado nas artérias dentro dos dois testículos, com IR.']],
+ ['Cordão e virilha',['Siga o cordão do anel inguinal ao testículo e procure o redemoinho.','Procure hérnia, com esforço ou tosse.']],
+ ['Antes de liberar',['Escreva se há fluxo em cada testículo e como está o cordão.','Torção, rotura, gás na parede ou alça em sofrimento: telefone na hora e anote nome e horário.','Fluxo presente não exclui torção: diga isso se a clínica for forte.']]]},
 {id:'rt_tx',g:'r',t:'Raio X de tórax',sub:'Do nome do paciente à conclusão',s:[
  ['Antes de olhar a doença',['Nome, data, lado e indicação','Incidência, inspiração, rotação e penetração','Exame anterior aberto ao lado']],
  ['Roteiro',['Tubos, cateteres e fios','Traqueia, carina e brônquios principais','Mediastino e hilos','Coração: tamanho e bordas','Pulmões, comparando os lados','Pleura, fissuras e seios costofrênicos','Diafragma e ar abaixo dele','Ossos e partes moles','Revisar ápices, atrás do coração e atrás do diafragma']]]},

@@ -1,23 +1,8 @@
-// Service worker do JuRad: guarda o app no aparelho para abrir sem internet.
-const CACHE = 'jurad-ae1aa50db8';
-const ASSETS = ["./", "./apple-touch-icon.png", "./banco.js", "./biblioteca.js", "./desenhos.js", "./favicon-48.png", "./icon-192.png", "./icon-512.png", "./index.html", "./licoes.js", "./manifest.webmanifest", "./marca.js"];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const fonte = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (url.origin !== location.origin && !fonte) return;
-  e.respondWith(caches.match(req, {ignoreSearch: url.origin === location.origin}).then(hit => {
-    const rede = fetch(req).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
-      return res;
-    }).catch(() => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
-    return hit || rede;
-  }));
-});
+/* JuRad: guarda uma versão inteira por vez, para abrir sem internet. O número muda a cada atualização. */
+const V='jurad-522698aaf2',FONTES='jurad-fontes',FOTOS='jurad-fotos',ARQ=["./", "marca.js", "desenhos.js", "licoes.js", "banco.js", "banco-fotos.js", "biblioteca.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-48.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(ARQ.map(u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error(u);return c.put(u,r)})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jurad-')&&x!==V&&x!==FONTES&&x!==FOTOS).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
+ if(u.origin===location.origin&&u.pathname.includes('/imgs/'))return e.respondWith(caches.open(FOTOS).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok)c.put(e.request,n.clone());return n}))));
+ if(u.origin===location.origin)return e.respondWith(caches.open(V).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request).then(n=>{if(n.ok){const k=n.clone();caches.open(V).then(c=>c.put(e.request.mode==='navigate'?'./':e.request,k))}return n})));
+ if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))e.respondWith(caches.open(FONTES).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok)c.put(e.request,n.clone());return n}))))});
